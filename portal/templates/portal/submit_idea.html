@@ -1,0 +1,50 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Submit Idea - Ideation Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Share Your Innovation</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Title</label>
+                        <input type="text" class="form-control" id="title" name="title" required placeholder="Give your idea a catchy name">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="" selected disabled>Choose category...</option>
+                            <option value="Product">Product Innovation</option>
+                            <option value="Process">Process Improvement</option>
+                            <option value="Culture">Workplace Culture</option>
+                            <option value="Sustainability">Sustainability</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Detailed Description</label>
+                        <textarea class="form-control" id="description" name="description" rows="5" required placeholder="What is the problem and what is your solution?"></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="impact" class="form-label">Expected Impact</label>
+                        <textarea class="form-control" id="impact" name="impact" rows="3" required placeholder="How will this benefit the organization?"></textarea>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" name="action" value="draft" class="btn btn-outline-secondary">Save as Draft</button>
+                        <button type="submit" name="action" value="submit" class="btn btn-primary">Submit for Review</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

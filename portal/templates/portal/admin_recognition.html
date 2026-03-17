@@ -1,0 +1,32 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Admin - Finalize Cycle{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6 text-center">
+        <div class="card shadow-sm border-danger mt-5">
+            <div class="card-body py-5">
+                <div class="display-1 mb-4">📢</div>
+                <h2>Finalize Recognition Cycle</h2>
+                <p class="text-muted mb-4">
+                    This action will determine the Top 3 ideas based on current evaluations, 
+                    lock them as <strong>RECOGNIZED</strong>, and trigger external webhooks.
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="alert alert-warning text-start">
+                        <strong>Warning:</strong> This process cannot be undone. Ensure all panel members have completed their assigned reviews.
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg">🚀 Trigger Recognition & Broadcast</button>
+                        <a href="{% url 'leaderboard' %}" class="btn btn-link">Cancel and return to Leaderboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

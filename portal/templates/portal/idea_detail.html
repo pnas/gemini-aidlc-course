@@ -1,0 +1,74 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Idea - {{ idea.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                <li class="breadcrumb-item active">{{ idea.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <span class="badge bg-primary mb-2">{{ idea.category }}</span>
+                        <h1 class="display-5">{{ idea.title }}</h1>
+                    </div>
+                    <div class="text-end">
+                        <span class="badge fs-5 {% if idea.status == 'DRAFT' %}bg-secondary{% elif idea.status == 'SUBMITTED' %}bg-info{% elif idea.status == 'UNDER_REVIEW' %}bg-warning{% else %}bg-success{% endif %}">
+                            {{ idea.get_status_display }}
+                        </span>
+                    </div>
+                </div>
+                
+                <p class="text-muted">By <strong>{{ idea.submitter.username }}</strong> on {{ idea.created_at|date:"M d, Y" }}</p>
+                
+                <hr>
+                
+                <h4 class="mt-4">Problem & Solution</h4>
+                <p class="lead">{{ idea.description }}</p>
+
+                <h4 class="mt-4">Expected Impact</h4>
+                <p>{{ idea.impact }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        {% if idea.final_score %}
+        <div class="card shadow-sm mb-4 bg-primary text-white">
+            <div class="card-body text-center">
+                <h6>Aggregated Score</h6>
+                <div class="display-3 fw-bold">{{ idea.final_score }}</div>
+                <small>Based on {{ idea.evaluations.count }} panel reviews</small>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-light">
+                <h5 class="mb-0">Evaluation Status</h5>
+            </div>
+            <div class="card-body">
+                {% if idea.status == 'DRAFT' %}
+                    <p>This idea is currently a draft and has not been submitted for evaluation.</p>
+                {% elif idea.status == 'SUBMITTED' %}
+                    <p>Submitted and awaiting panel assignment.</p>
+                {% elif idea.status == 'UNDER_REVIEW' %}
+                    <p>Evaluation is currently in progress.</p>
+                {% elif idea.status == 'RECOGNIZED' %}
+                    <div class="text-center py-2">
+                        <div class="h1">🏆</div>
+                        <h5 class="text-success">Recognized Innovation</h5>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

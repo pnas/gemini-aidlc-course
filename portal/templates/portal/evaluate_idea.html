@@ -1,0 +1,82 @@
+{% extends 'portal/base.html' %}
+
+{% block title %}Evaluate - {{ idea.title }}{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-5">
+        <div class="card shadow-sm mb-4">
+            <div class="card-body">
+                <span class="badge bg-info mb-2">{{ idea.category }}</span>
+                <h3>{{ idea.title }}</h3>
+                <p class="text-muted small">Submitted by {{ idea.submitter.username }} on {{ idea.created_at|date:"M d, Y" }}</p>
+                <hr>
+                <h5>Description</h5>
+                <p>{{ idea.description }}</p>
+                <h5 class="mt-4">Impact</h5>
+                <p>{{ idea.impact }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card shadow-sm border-warning">
+            <div class="card-header bg-warning">
+                <h4 class="mb-0">Panel Assessment</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label class="form-label d-flex justify-content-between">
+                            <span>Feasibility</span>
+                            <span class="text-primary fw-bold" id="feasibility_val">5</span>
+                        </label>
+                        <input type="range" class="form-range" name="feasibility" min="1" max="10" step="1" value="5" 
+                               oninput="document.getElementById('feasibility_val').innerText = this.value">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Very Hard</span>
+                            <span>Very Easy</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label d-flex justify-content-between">
+                            <span>Impact</span>
+                            <span class="text-primary fw-bold" id="impact_val">5</span>
+                        </label>
+                        <input type="range" class="form-range" name="impact" min="1" max="10" step="1" value="5" 
+                               oninput="document.getElementById('impact_val').innerText = this.value">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Low</span>
+                            <span>Transformative</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label d-flex justify-content-between">
+                            <span>Innovation</span>
+                            <span class="text-primary fw-bold" id="innovation_val">5</span>
+                        </label>
+                        <input type="range" class="form-range" name="innovation" min="1" max="10" step="1" value="5" 
+                               oninput="document.getElementById('innovation_val').innerText = this.value">
+                        <div class="d-flex justify-content-between small text-muted">
+                            <span>Incremental</span>
+                            <span>Disruptive</span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="comments" class="form-label">Qualitative Comments</label>
+                        <textarea class="form-control" name="comments" rows="3" placeholder="Add any specific feedback or rationale..."></textarea>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-warning btn-lg">Submit Final Scores</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
